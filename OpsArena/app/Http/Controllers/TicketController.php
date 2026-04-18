@@ -1,0 +1,75 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Http\Controllers;
+
+use App\Contracts\Services\TicketGenerationServiceInterface;
+use App\Enums\TaskCategory;
+use App\Http\Requests\Ticket\GenerateRandomTicketRequest;
+use App\Models\Ticket;
+use App\Models\User;
+use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+
+/**
+ * Handle ticket listing, generation, and detail rendering.
+ */
+class TicketController extends Controller
+{
+    /**
+     * Create a new controller instance.
+     */
+    public function __construct(
+        protected TicketGenerationServiceInterface $ticketGenerationService,
+    ) {}
+
+    /**
+     * Display the authenticated user's ticket list.
+     */
+    public function index(Request $request): View
+    {
+        /** @var User $user */
+        $user = $request->user();
+
+        return view('tickets.index', [
+            'tickets' => $user->tickets()
+                ->latest('generated_at')
+                ->paginate(12),
+        ]);
+    }
+
+    /**
+     * Generate a new random ticket for the authenticated user.
+     */
+    public function store(GenerateRandomTicketRequest $request): RedirectResponse
+    {
+        /** @var User $user */
+        $user = $request->user();
+        $category = $request->validated('category');
+
+        $ticket = $this->ticketGenerationService->generateForUser(
+            $user,
+            $category !== null ? TaskCategory::from($category) : null,
+        );
+
+        return redirect()
+            ->route('tickets.show', $ticket)
+            ->with('status', 'Novo ticket gerado com sucesso.');
+    }
+
+    /**
+     * Display the specified ticket if the user is authorized.
+     */
+    public function show(Ticket $ticket): View
+    {
+        $this->authorize('view', $ticket);
+
+        $ticket->load(['responses' => fn ($query) => $query->latest('submitted_at')]);
+
+        return view('tickets.show', [
+            'ticket' => $ticket,
+        ]);
+    }
+}

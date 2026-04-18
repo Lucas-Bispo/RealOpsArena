@@ -1,0 +1,61 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Providers;
+
+use App\Contracts\Repositories\TaskTemplateRepositoryInterface;
+use App\Contracts\Repositories\TicketRepositoryInterface;
+use App\Contracts\Services\DashboardServiceInterface;
+use App\Contracts\Services\TicketGenerationServiceInterface;
+use App\Models\TaskTemplate;
+use App\Models\Ticket;
+use App\Policies\TaskTemplatePolicy;
+use App\Policies\TicketPolicy;
+use App\Repositories\EloquentTaskTemplateRepository;
+use App\Repositories\EloquentTicketRepository;
+use App\Services\DashboardService;
+use App\Services\RandomizedTicketGenerationService;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Str;
+
+/**
+ * Application-wide service container and security bootstrapping.
+ */
+class AppServiceProvider extends ServiceProvider
+{
+    /**
+     * Register application services.
+     */
+    public function register(): void
+    {
+        $this->app->bind(TaskTemplateRepositoryInterface::class, EloquentTaskTemplateRepository::class);
+        $this->app->bind(TicketRepositoryInterface::class, EloquentTicketRepository::class);
+        $this->app->bind(DashboardServiceInterface::class, DashboardService::class);
+        $this->app->bind(TicketGenerationServiceInterface::class, RandomizedTicketGenerationService::class);
+    }
+
+    /**
+     * Bootstrap application services.
+     */
+    public function boot(): void
+    {
+        Gate::policy(TaskTemplate::class, TaskTemplatePolicy::class);
+        Gate::policy(Ticket::class, TicketPolicy::class);
+        Gate::define('manage-templates', static fn ($user): bool => $user->isAdmin());
+
+        RateLimiter::for('register', static function (Request $request): Limit {
+            return Limit::perMinute(5)->by(Str::lower((string) $request->input('email')).'|'.$request->ip());
+        });
+
+        RateLimiter::for('ticket-generation', static function (Request $request): Limit {
+            $identifier = $request->user()?->id ?? $request->ip();
+
+            return Limit::perMinute(12)->by((string) $identifier);
+        });
+    }
+}
