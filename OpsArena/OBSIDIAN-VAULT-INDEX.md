@@ -1,0 +1,41 @@
+# Obsidian Vault Index
+
+This file is the Obsidian-style memory hub for the project.
+
+## Core links
+
+- [[STATUS-PROGRESS]]
+- [[README]]
+- [[docs/PROJECT-TRACKER]]
+- [[contextto/WHAT-WAS-DONE-SO-FAR]]
+- [[contextto/IMPLEMENTATION-SUMMARY-SO-FAR]]
+- [[contextto/TASK-01-FOUNDATION]]
+- [[contextto/TASK-02-DASHBOARD-AND-TICKETS]]
+- [[contextto/TASK-03-TICKET-RESOLUTION-AND-FEEDBACK]]
+- [[contextto/TASK-04-ADMIN-TEMPLATE-CATALOG]]
+- [[contextto/TASK-05-LOCAL-ACCESS-AND-TRACE]]
+- [[contextto/TASK-06-MD-COMPLIANCE-AND-ARCHITECTURE-ALIGNMENT]]
+- [[contextto/TASK-07-LOCAL-DATABASE-AND-AUTH-VALIDATION]]
+- [[contextto/TASK-08-TRANSLATIONS-AND-UX-CONSISTENCY]]
+- [[contextto/TASK-09-TEMPLATE-MANAGEMENT-CRUD]]
+- [[contextto/TASK-10-REALISTIC-TICKET-EVALUATION-ENGINE]]
+- [[contextto/TASK-11-SCORING-STATS-AND-PROGRESSION]]
+- [[contextto/TASK-12-TESTS-QUALITY-AND-HARDENING]]
+- [[contextto/TASK-13-UBUNTU-DEPLOYMENT-PREPARATION]]
+- [[contextto/TASK-14-EXTERNAL-BENCHMARK-AND-PRODUCT-ENRICHMENT]]
+- [[contextto/TASK-15-SECURITY-AND-AUDIT-HARDENING]]
+- [[contextto/TASK-16-SOFTWARE-ENGINEERING-AND-QUALITY-GOVERNANCE]]
+- [[contextto/PROJECT-TASK-BACKLOG]]
+
+## Operational links
+
+- [[../WSL-UBUNTU-SERVER-WORKFLOW]]
+- `storage/logs/application-trace.txt`
+- `storage/logs/local-server.log`
+
+## Current focus
+
+- [[contextto/PROJECT-TASK-BACKLOG]]
+- [[contextto/TASK-14-EXTERNAL-BENCHMARK-AND-PRODUCT-ENRICHMENT]]
+- [[contextto/TASK-15-SECURITY-AND-AUDIT-HARDENING]]
+- [[contextto/TASK-16-SOFTWARE-ENGINEERING-AND-QUALITY-GOVERNANCE]]

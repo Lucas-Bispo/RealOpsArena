@@ -34,7 +34,11 @@ This file is the living tracker for the project execution.
 - ticket generation flow
 - my tickets listing
 - status: foundation delivered
-- next: ticket resolution and scoring feedback
+- ticket resolution and scoring feedback
+- status: gameplay response flow delivered
+- admin templates listing and filters
+- status: admin catalog visibility delivered
+- next: template management actions and refinement
 
 ### Step 3
 

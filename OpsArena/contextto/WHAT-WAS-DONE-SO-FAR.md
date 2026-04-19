@@ -41,3 +41,13 @@
 - my tickets page created
 - ticket detail base page created
 - templates route placeholder created for the admin flow
+- ticket response submission route added
+- scoring and evaluation service added
+- ticket response repository added
+- immediate feedback and attempt history added to the ticket screen
+- admin templates page connected to real data
+- admin-only template navigation enabled
+- template filtering by category, difficulty, and status added
+- request tracing to text log added
+- click tracing to text log added
+- local auth failure diagnosed as MySQL credential issue

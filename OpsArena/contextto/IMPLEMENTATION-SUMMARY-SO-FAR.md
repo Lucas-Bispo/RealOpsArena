@@ -17,13 +17,19 @@ The project already has a solid Step 1 base and is ready to move into the real f
 - dashboard operational shell connected to real data
 - first ticket generation entry point connected to service layer
 - ticket list and ticket detail base views available
+- ticket resolution workflow available
+- feedback and score persistence available
+- admin template catalog view available
+- observability trace for requests, clicks, auth events, and exceptions available
 
 ## What is intentionally not finished yet
 
-- ticket resolution form and scoring behavior
-- random ticket answer evaluation
 - admin templates screen
+- create/edit template actions
+- richer template authoring experience
+- more advanced scoring heuristics and progression balancing
+- local MySQL authentication repair
 
 ## Recommended next action
 
-- continue Step 2 with ticket resolution, answer submission, and immediate feedback
+- fix the local MySQL credentials, validate seeded login, and then continue feature work
