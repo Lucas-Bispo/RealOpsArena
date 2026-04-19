@@ -36,6 +36,8 @@ pnpm-debug.log
 /auth.json
 /.fleet
 /.idea
+/.obsidian/workspace.json
+/.obsidian/cache
 /.nova
 /.vscode
 /.zed
