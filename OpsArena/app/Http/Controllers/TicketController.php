@@ -68,8 +68,16 @@ class TicketController extends Controller
 
         $ticket->load(['responses' => fn ($query) => $query->latest('submitted_at')]);
 
+        $fallbackOptions = [
+            'A' => 'Executar uma análise controlada, confirmar sinais do incidente e aplicar a correção com segurança.',
+            'B' => 'Revisar a configuração do serviço AWS afetado e ajustar a causa raiz com menor impacto operacional.',
+            'C' => 'Reiniciar ou reprovisionar recursos imediatamente, sem validar dependências ou impacto lateral.',
+            'D' => 'Afrouxar controles de segurança para restaurar o serviço mais rápido e revisar depois.',
+        ];
+
         return view('tickets.show', [
             'ticket' => $ticket,
+            'answerOptions' => $ticket->expected_solution['options'] ?? $fallbackOptions,
         ]);
     }
 }

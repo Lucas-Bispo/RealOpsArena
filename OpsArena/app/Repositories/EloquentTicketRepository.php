@@ -34,4 +34,17 @@ class EloquentTicketRepository implements TicketRepositoryInterface
             'generated_at' => now(),
         ]);
     }
+
+    /**
+     * Persist runtime state changes after a ticket response is evaluated.
+     *
+     * @param  array<string, mixed>  $attributes
+     */
+    public function updateRuntimeState(Ticket $ticket, array $attributes): Ticket
+    {
+        $ticket->fill($attributes);
+        $ticket->save();
+
+        return $ticket->refresh();
+    }
 }

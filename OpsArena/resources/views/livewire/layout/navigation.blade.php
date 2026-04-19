@@ -35,9 +35,11 @@ new class extends Component
                     <x-nav-link :href="route('tickets.index')" :active="request()->routeIs('tickets.*')" wire:navigate>
                         Meus Tickets
                     </x-nav-link>
-                    <x-nav-link :href="route('templates.index')" :active="request()->routeIs('templates.*')" wire:navigate>
-                        Templates
-                    </x-nav-link>
+                    @if (auth()->user()->isAdmin())
+                        <x-nav-link :href="route('templates.index')" :active="request()->routeIs('templates.*')" wire:navigate>
+                            Templates
+                        </x-nav-link>
+                    @endif
                     <x-nav-link :href="route('profile')" :active="request()->routeIs('profile')" wire:navigate>
                         Perfil
                     </x-nav-link>
@@ -110,9 +112,11 @@ new class extends Component
             <x-responsive-nav-link :href="route('tickets.index')" :active="request()->routeIs('tickets.*')" wire:navigate>
                 Meus Tickets
             </x-responsive-nav-link>
-            <x-responsive-nav-link :href="route('templates.index')" :active="request()->routeIs('templates.*')" wire:navigate>
-                Templates
-            </x-responsive-nav-link>
+            @if (auth()->user()->isAdmin())
+                <x-responsive-nav-link :href="route('templates.index')" :active="request()->routeIs('templates.*')" wire:navigate>
+                    Templates
+                </x-responsive-nav-link>
+            @endif
             <x-responsive-nav-link :href="route('profile')" wire:navigate>
                 Perfil
             </x-responsive-nav-link>
